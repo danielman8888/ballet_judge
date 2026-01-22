@@ -49,6 +49,29 @@ export interface MusicAnalysis {
   musicalExpression: number;
 }
 
+export interface FeedbackReport {
+  submissionId: string;
+  overallScore: number;
+  categoryScores: CategoryScore[];
+  strengths: FeedbackItem[];
+  growthAreas: FeedbackItem[];
+  variationName?: string;
+  generatedAt: Date;
+}
+
+export interface CategoryScore {
+  category: 'posture' | 'alignment' | 'turnout' | 'extension' | 'musicality' | 'artistry';
+  score: number;
+  comments: string;
+}
+
+export interface FeedbackItem {
+  description: string;
+  category: string;
+  timestamp: number;
+  suggestion?: string;
+}
+
 /**
  * Add a video analysis job to the queue
  * Requirements: 2.5 - Job queue management

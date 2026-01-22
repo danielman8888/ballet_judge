@@ -7,12 +7,15 @@
 import { Job } from 'bull';
 import path from 'path';
 import videoAnalysisQueue from '../config/redis';
-import { updateSubmissionStatus } from '../services/submissionService';
+import pool from '../config/database';
+import { updateSubmissionStatus, getSubmissionById } from '../services/submissionService';
+import { getVariationById } from '../services/variationService';
 import { 
   VideoAnalysisJobData, 
   AnalysisResult,
   TechnicalObservation
 } from '../services/videoAnalysisService';
+import { generateFeedbackReport, saveFeedbackReport } from '../services/feedbackGeneratorService';
 import { extractFrames, getFramePaths, cleanupFrames } from './frameExtractor';
 import { 
   initializePoseDetector, 
@@ -143,10 +146,37 @@ export function initializeProcessor(): void {
   });
 
   // Handle job completion
-  videoAnalysisQueue.on('completed', async (job: Job<VideoAnalysisJobData>) => {
+  videoAnalysisQueue.on('completed', async (job: Job<VideoAnalysisJobData>, result: AnalysisResult) => {
     console.log(`Job ${job.id} completed for submission ${job.data.submissionId}`);
-    // TODO: Generate feedback report from analysis result
-    await updateSubmissionStatus(job.data.submissionId, 'completed');
+    
+    try {
+      // Get submission and variation details
+      const submission = await getSubmissionById(job.data.submissionId);
+      let variationName: string | undefined;
+      
+      if (submission && submission.variationId) {
+        const variation = await getVariationById(submission.variationId);
+        variationName = variation?.name;
+      }
+      
+      // Generate feedback report from analysis result
+      const feedbackReport = generateFeedbackReport(result, variationName);
+      
+      // Save feedback report to database
+      await saveFeedbackReport(feedbackReport, pool);
+      
+      console.log(`Feedback report generated for submission ${job.data.submissionId}`);
+      
+      // Update submission status to completed
+      await updateSubmissionStatus(job.data.submissionId, 'completed');
+    } catch (error) {
+      console.error(`Error generating feedback report for submission ${job.data.submissionId}:`, error);
+      await updateSubmissionStatus(
+        job.data.submissionId, 
+        'failed', 
+        'Failed to generate feedback report'
+      );
+    }
   });
 
   // Handle job failure
