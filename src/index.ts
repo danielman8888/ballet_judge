@@ -6,6 +6,7 @@ import videoAnalysisQueue from './config/redis';
 import authRoutes from './api/authRoutes';
 import variationRoutes from './api/variationRoutes';
 import submissionRoutes from './api/submissionRoutes';
+import reportRoutes from './api/reportRoutes';
 import { initializeProcessor } from './analysis/videoProcessor';
 
 // Load environment variables
@@ -43,6 +44,9 @@ app.use('/api/variations', variationRoutes);
 
 // Submission routes
 app.use('/api/submissions', submissionRoutes);
+
+// Report routes
+app.use('/api/reports', reportRoutes);
 
 // Start server
 const server = app.listen(PORT, () => {

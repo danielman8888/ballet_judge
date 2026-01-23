@@ -227,8 +227,8 @@ This implementation plan breaks down the Ballet Variation Judge system into incr
     - Test overall score calculation with known category scores
     - _Requirements: 3.2, 3.3, 4.3, 4.5_
 
-- [ ] 10. Implement report retrieval endpoints
-  - [ ] 10.1 Create GET /api/reports/:submissionId endpoint
+- [x] 10. Implement report retrieval endpoints
+  - [x] 10.1 Create GET /api/reports/:submissionId endpoint
     - Retrieve feedback report from database
     - Verify user owns the submission (authorization)
     - Return complete report with all scores and feedback
@@ -239,7 +239,7 @@ This implementation plan breaks down the Ballet Variation Judge system into incr
     - **Property 34: Data isolation (for reports)**
     - **Validates: Requirements 3.5, 8.5**
   
-  - [ ] 10.3 Create GET /api/users/:userId/submissions endpoint
+  - [x] 10.3 Create GET /api/users/:userId/submissions endpoint
     - Return chronological list of all user submissions
     - Include submission date, variation name, overall score
     - Order by submission date (newest first)
