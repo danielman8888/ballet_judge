@@ -73,10 +73,8 @@ router.get('/:submissionId', authenticateToken, async (req: Request, res: Respon
 
     const report = result.rows[0];
 
-    // Parse JSON fields
-    report.categoryScores = JSON.parse(report.categoryScores);
-    report.strengths = JSON.parse(report.strengths);
-    report.growthAreas = JSON.parse(report.growthAreas);
+    // JSONB fields are already parsed by pg library, no need to parse again
+    // Just ensure they're objects (they already are from PostgreSQL JSONB type)
 
     res.json(report);
   } catch (error) {
