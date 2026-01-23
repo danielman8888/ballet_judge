@@ -4,6 +4,7 @@ import dotenv from 'dotenv';
 import authRoutes from './api/authRoutes';
 import submissionRoutes from './api/submissionRoutes';
 import reportRoutes from './api/reportRoutes';
+import variationRoutes from './api/variationRoutes';
 
 dotenv.config();
 
@@ -22,6 +23,7 @@ app.get('/health', (_req, res) => {
 
 // Routes
 app.use('/api/auth', authRoutes);
+app.use('/api/variations', variationRoutes);
 app.use('/api/submissions', submissionRoutes);
 app.use('/api/reports', reportRoutes);
 

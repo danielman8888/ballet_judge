@@ -28,7 +28,7 @@ const VideoUpload: React.FC = () => {
   const fetchVariations = async () => {
     try {
       const response = await axios.get(`${API_URL}/variations`);
-      setVariations(response.data);
+      setVariations(response.data.data || response.data);
     } catch (err) {
       console.error('Error fetching variations:', err);
     }
