@@ -17,6 +17,7 @@ import {
   validateFileSize 
 } from '../models/Submission';
 import { queueVideoAnalysis } from '../services/videoAnalysisService';
+import pool from '../config/database';
 
 const router = express.Router();
 
@@ -117,6 +118,47 @@ router.post(
         uploadResult.url,
         variationId
       );
+
+      // DEMO: Auto-generate mock report for simplified backend
+      // In production, this would be done by the video analysis worker
+      setTimeout(async () => {
+        try {
+          await pool.query(`
+            INSERT INTO feedback_reports (
+              submission_id,
+              overall_score,
+              category_scores,
+              strengths,
+              growth_areas
+            ) VALUES (
+              $1,
+              8.5,
+              $2::jsonb,
+              $3::jsonb,
+              $4::jsonb
+            )
+          `, [
+            submission.id,
+            JSON.stringify({
+              technical: { score: 8.3, feedback: "Strong technical execution with good balance and control. Port de bras is well-maintained throughout the variation." },
+              artistic: { score: 8.7, feedback: "Excellent artistic interpretation showing clear understanding of the character. Grace and musicality enhance the performance." },
+              musicality: { score: 8.5, feedback: "Good musical phrasing with clear attention to the score. Consider adding more dynamic variation." }
+            }),
+            JSON.stringify(["Strong balance and sustained control", "Excellent port de bras", "Clear musical awareness", "Graceful movement quality"]),
+            JSON.stringify(["Work on dynamic contrast in movements", "Strengthen turnout consistency", "Add more character expression in facial work"])
+          ]);
+          
+          await pool.query(`
+            UPDATE submissions 
+            SET status = 'completed', completed_at = NOW() 
+            WHERE id = $1
+          `, [submission.id]);
+          
+          console.log(`Mock report generated for submission ${submission.id}`);
+        } catch (err) {
+          console.error('Error generating mock report:', err);
+        }
+      }, 3000); // Generate report after 3 seconds
 
       // Requirement 1.5 - Return submission ID
       return res.status(201).json({
