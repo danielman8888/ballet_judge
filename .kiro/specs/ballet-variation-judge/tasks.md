@@ -345,7 +345,7 @@ This implementation plan breaks down the Ballet Variation Judge system into incr
     - Verify PDF contains all required elements
     - _Requirements: 7.5_
 
-- [ ] 14. Checkpoint - Ensure all backend tests pass
+- [x] 14. Checkpoint - Ensure all backend tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
 - [ ] 15. Implement frontend authentication UI
