@@ -324,12 +324,12 @@ This implementation plan breaks down the Ballet Variation Judge system into incr
     - Test link revocation
     - _Requirements: 7.2, 7.3, 7.4_
 
-- [ ] 13. Implement PDF generation
-  - [ ] 13.1 Set up PDF generation library (e.g., pdfkit or puppeteer)
+- [x] 13. Implement PDF generation
+  - [x] 13.1 Set up PDF generation library (e.g., pdfkit or puppeteer)
     - Install and configure PDF generation dependencies
     - _Requirements: 7.5_
   
-  - [ ] 13.2 Create GET /api/reports/:submissionId/pdf endpoint
+  - [x] 13.2 Create GET /api/reports/:submissionId/pdf endpoint
     - Retrieve feedback report
     - Generate PDF with professional formatting
     - Include all scores, comments, and timestamps

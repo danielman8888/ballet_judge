@@ -8,6 +8,7 @@ import { Router, Request, Response } from 'express';
 import { authenticateToken } from '../middleware/authMiddleware';
 import pool from '../config/database';
 import { getSubmissionById } from '../services/submissionService';
+import { generatePDF } from '../services/pdfGeneratorService';
 import crypto from 'crypto';
 
 const router = Router();
@@ -136,6 +137,91 @@ router.get('/users/:userId/submissions', authenticateToken, async (req: Request,
       error: {
         code: 'INTERNAL_ERROR',
         message: 'Failed to retrieve submission history'
+      }
+    });
+  }
+});
+
+/**
+ * GET /api/reports/:submissionId/pdf
+ * Download feedback report as PDF
+ * Requirements: 7.1, 7.5 - Generate PDF with professional formatting
+ */
+router.get('/:submissionId/pdf', authenticateToken, async (req: Request, res: Response) => {
+  try {
+    const { submissionId } = req.params;
+    const userId = (req as any).user.userId;
+
+    // Verify user owns the submission
+    const submission = await getSubmissionById(submissionId, userId);
+    
+    if (!submission) {
+      return res.status(404).json({
+        error: {
+          code: 'SUBMISSION_NOT_FOUND',
+          message: 'Submission not found or you do not have access to it'
+        }
+      });
+    }
+
+    // Check if submission is completed
+    if (submission.status !== 'completed') {
+      return res.status(400).json({
+        error: {
+          code: 'REPORT_NOT_READY',
+          message: `Report is not ready yet. Current status: ${submission.status}`
+        }
+      });
+    }
+
+    // Retrieve feedback report
+    const query = `
+      SELECT 
+        id,
+        submission_id as "submissionId",
+        overall_score as "overallScore",
+        category_scores as "categoryScores",
+        strengths,
+        growth_areas as "growthAreas",
+        generated_at as "generatedAt"
+      FROM feedback_reports
+      WHERE submission_id = $1
+    `;
+
+    const result = await pool.query(query, [submissionId]);
+
+    if (result.rows.length === 0) {
+      return res.status(404).json({
+        error: {
+          code: 'REPORT_NOT_FOUND',
+          message: 'Feedback report not found for this submission'
+        }
+      });
+    }
+
+    const report = result.rows[0];
+
+    // Parse JSON fields
+    report.categoryScores = JSON.parse(report.categoryScores);
+    report.strengths = JSON.parse(report.strengths);
+    report.growthAreas = JSON.parse(report.growthAreas);
+
+    // Generate PDF
+    const pdfDoc = generatePDF(report);
+
+    // Set response headers
+    res.setHeader('Content-Type', 'application/pdf');
+    res.setHeader('Content-Disposition', `attachment; filename="feedback-report-${submissionId}.pdf"`);
+
+    // Pipe PDF to response
+    pdfDoc.pipe(res);
+    pdfDoc.end();
+  } catch (error) {
+    console.error('Error generating PDF:', error);
+    res.status(500).json({
+      error: {
+        code: 'INTERNAL_ERROR',
+        message: 'Failed to generate PDF report'
       }
     });
   }
