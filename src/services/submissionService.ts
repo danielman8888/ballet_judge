@@ -130,8 +130,8 @@ export async function updateSubmissionStatus(
   const query = `
     UPDATE submissions
     SET 
-      status = $1,
-      completed_at = CASE WHEN $1 IN ('completed', 'failed') THEN NOW() ELSE completed_at END,
+      status = $1::varchar,
+      completed_at = CASE WHEN $1::varchar IN ('completed', 'failed') THEN NOW() ELSE completed_at END,
       error_message = $2
     WHERE id = $3
   `;
