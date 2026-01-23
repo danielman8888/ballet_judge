@@ -73,10 +73,36 @@ router.get('/:submissionId', authenticateToken, async (req: Request, res: Respon
 
     const report = result.rows[0];
 
-    // JSONB fields are already parsed by pg library, no need to parse again
-    // Just ensure they're objects (they already are from PostgreSQL JSONB type)
+    // Transform data to match frontend expectations
+    // Convert category_scores object to array format
+    const categoryScores = Object.entries(report.categoryScores).map(([category, data]: [string, any]) => ({
+      category,
+      score: data.score,
+      comments: data.feedback
+    }));
 
-    res.json(report);
+    // Convert strengths and growth_areas arrays to objects with required fields
+    const strengths = report.strengths.map((description: string, index: number) => ({
+      description,
+      category: 'general',
+      timestamp: index * 10 // Mock timestamp
+    }));
+
+    const growthAreas = report.growthAreas.map((description: string, index: number) => ({
+      description,
+      category: 'general',
+      timestamp: index * 10, // Mock timestamp
+      suggestion: 'Practice this area with focused attention'
+    }));
+
+    const transformedReport = {
+      ...report,
+      categoryScores,
+      strengths,
+      growthAreas
+    };
+
+    res.json(transformedReport);
   } catch (error) {
     console.error('Error retrieving report:', error);
     res.status(500).json({
