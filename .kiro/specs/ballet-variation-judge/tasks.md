@@ -258,8 +258,8 @@ This implementation plan breaks down the Ballet Variation Judge system into incr
     - Test history retrieval with multiple submissions
     - _Requirements: 3.5, 5.1, 5.2, 8.5_
 
-- [ ] 11. Implement progress tracking features
-  - [ ] 11.1 Create GET /api/submissions/trends endpoint
+- [x] 11. Implement progress tracking features
+  - [x] 11.1 Create GET /api/submissions/trends endpoint
     - Accept variation ID as query parameter
     - Calculate score trends across multiple submissions of same variation
     - Return trend data (dates and scores)
@@ -269,7 +269,7 @@ This implementation plan breaks down the Ballet Variation Judge system into incr
     - **Property 21: Score trend calculation**
     - **Validates: Requirements 5.4**
   
-  - [ ] 11.3 Create GET /api/reports/compare endpoint
+  - [x] 11.3 Create GET /api/reports/compare endpoint
     - Accept two submission IDs as query parameters
     - Retrieve both reports
     - Generate comparison data structure
@@ -285,8 +285,8 @@ This implementation plan breaks down the Ballet Variation Judge system into incr
     - Test error handling for invalid IDs
     - _Requirements: 5.4, 5.5_
 
-- [ ] 12. Implement report sharing functionality
-  - [ ] 12.1 Create POST /api/reports/:submissionId/share endpoint
+- [x] 12. Implement report sharing functionality
+  - [x] 12.1 Create POST /api/reports/:submissionId/share endpoint
     - Generate unique secure token
     - Create share link with 30-day expiration
     - Store in share_links table
@@ -297,7 +297,7 @@ This implementation plan breaks down the Ballet Variation Judge system into incr
     - **Property 26: Share link properties**
     - **Validates: Requirements 7.2**
   
-  - [ ] 12.3 Create GET /api/share/:token endpoint
+  - [x] 12.3 Create GET /api/share/:token endpoint
     - Verify token is valid and not expired
     - Verify link is not revoked
     - Return report in read-only format (no authentication required)
@@ -307,7 +307,7 @@ This implementation plan breaks down the Ballet Variation Judge system into incr
     - **Property 27: Shared link access control**
     - **Validates: Requirements 7.3**
   
-  - [ ] 12.5 Create DELETE /api/reports/share/:linkId endpoint
+  - [x] 12.5 Create DELETE /api/reports/share/:linkId endpoint
     - Verify user owns the report
     - Mark link as revoked
     - _Requirements: 7.4_
