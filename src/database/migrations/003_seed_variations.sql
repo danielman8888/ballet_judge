@@ -106,6 +106,13 @@ INSERT INTO variations (name, composer, ballet, technical_elements, expected_dur
     'The Fairy Doll',
     ARRAY['precision', 'balance', 'musicality', 'playful character', 'clarity', 'lightness'],
     100
+  ),
+  (
+    'Lise Variation (Ribbon)',
+    'Ferdinand Hérold',
+    'La Fille Mal Gardée',
+    ARRAY['balance', 'port de bras', 'musicality', 'playful character', 'grace', 'coordination'],
+    115
   );
 
 -- Verify the seed data was inserted
