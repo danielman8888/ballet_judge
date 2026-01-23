@@ -348,57 +348,57 @@ This implementation plan breaks down the Ballet Variation Judge system into incr
 - [x] 14. Checkpoint - Ensure all backend tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 15. Implement frontend authentication UI
-  - [ ] 15.1 Create registration page component
+- [x] 15. Implement frontend authentication UI
+  - [x] 15.1 Create registration page component
     - Form with email and password fields
     - Client-side validation for email format and password length
     - Call POST /api/auth/register
     - Display success/error messages
     - _Requirements: 8.1, 8.2_
   
-  - [ ] 15.2 Create login page component
+  - [x] 15.2 Create login page component
     - Form with email and password fields
     - Call POST /api/auth/login
     - Store JWT token in localStorage
     - Redirect to dashboard on success
     - _Requirements: 8.3_
   
-  - [ ] 15.3 Create password reset flow
+  - [x] 15.3 Create password reset flow
     - Password reset request form
     - Call POST /api/auth/reset-password
     - Display confirmation message
     - _Requirements: 8.4_
   
-  - [ ] 15.4 Implement authentication context and protected routes
+  - [x] 15.4 Implement authentication context and protected routes
     - Create React context for auth state
     - Implement route guards for protected pages
     - Add token to API request headers
     - _Requirements: 8.1, 8.5_
 
-- [ ] 16. Implement video upload UI
-  - [ ] 16.1 Create video upload component
+- [x] 16. Implement video upload UI
+  - [x] 16.1 Create video upload component
     - Drag-and-drop file upload interface
     - File format and size validation
     - Upload progress indicator
     - Call POST /api/submissions
     - _Requirements: 1.1, 1.2, 1.3, 1.5_
   
-  - [ ] 16.2 Create variation selector component
+  - [x] 16.2 Create variation selector component
     - Dropdown or searchable list of variations
     - Fetch variations from GET /api/variations
     - Display variation details (composer, ballet, technical elements)
     - Option for "Custom Variation"
     - _Requirements: 6.1, 6.2, 6.3, 6.4_
   
-  - [ ] 16.3 Create submission status polling
+  - [x] 16.3 Create submission status polling
     - Poll GET /api/submissions/:id/status every 5 seconds
     - Display processing status to user
     - Redirect to report when completed
     - Display error message if failed
     - _Requirements: 1.5, 2.5_
 
-- [ ] 17. Implement report viewer UI
-  - [ ] 17.1 Create report display component
+- [x] 17. Implement report viewer UI
+  - [x] 17.1 Create report display component
     - Fetch report from GET /api/reports/:submissionId
     - Display overall score prominently
     - Display category scores in organized layout
@@ -406,32 +406,32 @@ This implementation plan breaks down the Ballet Variation Judge system into incr
     - List growth areas with suggestions
     - _Requirements: 3.1, 3.2, 3.3, 4.1, 4.2, 4.3, 4.4, 4.5_
   
-  - [ ] 17.2 Implement video playback with timestamp navigation
+  - [x] 17.2 Implement video playback with timestamp navigation
     - Embed video player
     - Make feedback timestamps clickable
     - Jump to timestamp in video when clicked
     - _Requirements: 3.4_
   
-  - [ ] 17.3 Add share and download buttons
+  - [x] 17.3 Add share and download buttons
     - Share button calls POST /api/reports/:submissionId/share
     - Display shareable link with copy button
     - Download button calls GET /api/reports/:submissionId/pdf
     - _Requirements: 7.1, 7.2, 7.5_
 
-- [ ] 18. Implement progress tracking UI
-  - [ ] 18.1 Create submission history dashboard
+- [x] 18. Implement progress tracking UI
+  - [x] 18.1 Create submission history dashboard
     - Fetch history from GET /api/users/:userId/submissions
     - Display list of submissions with dates, variations, and scores
     - Make entries clickable to view full report
     - _Requirements: 5.1, 5.2, 5.3_
   
-  - [ ] 18.2 Create score trend visualization
+  - [x] 18.2 Create score trend visualization
     - Fetch trend data from GET /api/submissions/trends
     - Display line chart showing score progression over time
     - Filter by variation
     - _Requirements: 5.4_
   
-  - [ ] 18.3 Create report comparison view
+  - [x] 18.3 Create report comparison view
     - Allow selection of two reports
     - Call GET /api/reports/compare
     - Display side-by-side comparison of scores and feedback
