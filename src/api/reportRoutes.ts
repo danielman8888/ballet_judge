@@ -5,7 +5,7 @@
  */
 
 import { Router, Request, Response } from 'express';
-import { authenticateToken } from '../middleware/authMiddleware';
+import { authenticate as authenticateToken } from '../middleware/authMiddleware';
 import pool from '../config/database';
 import { getSubmissionById } from '../services/submissionService';
 import { generatePDF } from '../services/pdfGeneratorService';

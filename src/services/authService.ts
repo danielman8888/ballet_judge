@@ -26,7 +26,7 @@ export interface PasswordResetToken {
  * Register a new user
  * Requirements: 8.1, 8.2
  */
-export async function registerUser(input: UserCreateInput): Promise<UserResponse> {
+export async function registerUser(input: UserCreateInput): Promise<AuthToken> {
   // Validate input
   const validation = validateUserRegistration(input);
   if (!validation.valid) {
@@ -57,11 +57,25 @@ export async function registerUser(input: UserCreateInput): Promise<UserResponse
     throw new Error('Failed to create user');
   }
 
+  const user = result.rows[0];
+
+  // Generate JWT token with 24-hour expiration
+  const token = jwt.sign(
+    { userId: user.id, email: user.email },
+    JWT_SECRET,
+    { expiresIn: JWT_EXPIRES_IN } as jwt.SignOptions
+  );
+
+  const userResponse: UserResponse = {
+    id: user.id,
+    email: user.email,
+    createdAt: user.created_at,
+    updatedAt: user.updated_at
+  };
+
   return {
-    id: result.rows[0].id,
-    email: result.rows[0].email,
-    createdAt: result.rows[0].created_at,
-    updatedAt: result.rows[0].updated_at
+    token,
+    user: userResponse
   };
 }
 

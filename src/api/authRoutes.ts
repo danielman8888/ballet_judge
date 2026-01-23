@@ -27,11 +27,12 @@ router.post('/register', async (req: Request, res: Response): Promise<void> => {
       return;
     }
 
-    const user = await registerUser({ email, password });
+    const authToken = await registerUser({ email, password });
 
     res.status(201).json({
       success: true,
-      user
+      token: authToken.token,
+      user: authToken.user
     });
   } catch (error: any) {
     console.error('Registration error:', error);

@@ -11,7 +11,7 @@ import { FeedbackReport } from './videoAnalysisService';
  * Generate PDF from feedback report
  * Requirements: 7.5 - Include all scores, comments, and timestamps
  */
-export function generatePDF(report: FeedbackReport): PDFDocument {
+export function generatePDF(report: FeedbackReport): typeof PDFDocument {
   const doc = new PDFDocument({
     size: 'LETTER',
     margins: {

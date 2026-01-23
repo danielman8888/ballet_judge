@@ -189,7 +189,7 @@ function identifyGrowthAreas(
  * Generate actionable suggestion for improvement
  * Requirements: 4.5 - Include specific improvement recommendations for scores below 6
  */
-function generateSuggestion(category: string, score: number): string {
+function generateSuggestion(category: string, _score: number): string {
   const suggestions: Record<string, string> = {
     posture: 'Practice exercises at the barre focusing on lengthening through the spine. Imagine a string pulling you up from the crown of your head. Work with a mirror to develop awareness of proper shoulder placement.',
     alignment: 'Practice balance exercises to develop awareness of vertical alignment. Stand in first position and check that your shoulders, hips, knees, and ankles are in a straight line. Film yourself to identify where alignment breaks down.',

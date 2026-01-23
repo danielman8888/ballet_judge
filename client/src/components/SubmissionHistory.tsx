@@ -25,7 +25,7 @@ const SubmissionHistory: React.FC = () => {
 
   const fetchHistory = async () => {
     try {
-      const response = await axios.get(`${API_URL}/users/${user?.userId}/submissions`);
+      const response = await axios.get(`${API_URL}/users/${user?.id}/submissions`);
       setSubmissions(response.data.submissions);
     } catch (err) {
       console.error('Error fetching history:', err);

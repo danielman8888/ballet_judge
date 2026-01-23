@@ -7,6 +7,7 @@ const Register: React.FC = () => {
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [error, setError] = useState('');
+  const [success, setSuccess] = useState(false);
   const [loading, setLoading] = useState(false);
   
   const { register } = useAuth();
@@ -15,6 +16,7 @@ const Register: React.FC = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
+    setSuccess(false);
 
     // Client-side validation
     if (password.length < 8) {
@@ -31,10 +33,14 @@ const Register: React.FC = () => {
 
     try {
       await register(email, password);
-      navigate('/dashboard');
+      setSuccess(true);
+      
+      // Show success message briefly before redirecting
+      setTimeout(() => {
+        navigate('/dashboard');
+      }, 1500);
     } catch (err: any) {
       setError(err.message);
-    } finally {
       setLoading(false);
     }
   };
@@ -84,14 +90,26 @@ const Register: React.FC = () => {
           </div>
 
           {error && <div className="error">{error}</div>}
+          {success && (
+            <div style={{ 
+              padding: '12px', 
+              backgroundColor: '#4caf50', 
+              color: 'white', 
+              borderRadius: '4px',
+              marginBottom: '16px',
+              textAlign: 'center'
+            }}>
+              ✓ Registration successful! Redirecting to dashboard...
+            </div>
+          )}
 
           <button
             type="submit"
             className="button button-primary"
             style={{ width: '100%', marginTop: '16px' }}
-            disabled={loading}
+            disabled={loading || success}
           >
-            {loading ? 'Creating account...' : 'Register'}
+            {loading ? 'Creating account...' : success ? 'Success!' : 'Register'}
           </button>
         </form>
 
