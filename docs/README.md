@@ -6,6 +6,7 @@ This folder contains all project documentation organized by category.
 
 ### Getting Started
 - **[USER_MANUAL.md](USER_MANUAL.md)** - Complete user guide with screenshots and examples
+- **[RUNNING_MODES.md](RUNNING_MODES.md)** - Demo vs Production mode comparison
 - **[DEMO_QUICK_START.md](DEMO_QUICK_START.md)** - Fastest way to try the application
 - **[SETUP.md](SETUP.md)** - Detailed installation and configuration guide
 

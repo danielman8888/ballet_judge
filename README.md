@@ -8,12 +8,30 @@ Ballet Variation Judge helps ballet students receive professional-quality feedba
 
 ## 🚀 Quick Start
 
+### Two Running Modes
+
+Ballet Variation Judge offers two modes:
+
+1. **Demo Mode** (Recommended for quick start)
+   - Mock reports generated in 3 seconds
+   - No TensorFlow/MediaPipe dependencies
+   - Perfect for demos and UI testing
+   - Command: `npm run start:demo`
+
+2. **Production Mode** (Full functionality)
+   - Real video analysis with AI
+   - Requires TensorFlow, Redis, FFmpeg
+   - Complete pose detection and analysis
+   - Command: `npm run start:prod`
+
+📖 **See [Running Modes Guide](docs/RUNNING_MODES.md) for detailed comparison**
+
 ### Prerequisites
 - Node.js 16+ and npm
 - PostgreSQL 15+
-- Redis (for production)
+- Redis (for production mode only)
 
-### Local Development Setup
+### Quick Start with Demo Mode
 
 1. **Clone the repository**
    ```bash
@@ -44,10 +62,10 @@ Ballet Variation Judge helps ballet students receive professional-quality feedba
    # Edit .env with your database credentials
    ```
 
-5. **Start the application**
+5. **Start the application (Demo Mode)**
    ```bash
-   # Terminal 1: Start backend
-   npm run dev
+   # Terminal 1: Start backend in demo mode
+   npm run start:demo
    
    # Terminal 2: Start frontend
    cd client && npm start
@@ -56,6 +74,21 @@ Ballet Variation Judge helps ballet students receive professional-quality feedba
 6. **Access the application**
    - Frontend: http://localhost:3000
    - Backend API: http://localhost:3001
+
+### Running in Production Mode
+
+For full video analysis with TensorFlow:
+
+```bash
+# Make sure Redis is running
+redis-server
+
+# Start backend in production mode
+npm run start:prod
+
+# Start frontend (in another terminal)
+cd client && npm start
+```
 
 ## 📚 Documentation
 
